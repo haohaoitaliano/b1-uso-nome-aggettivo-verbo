@@ -185,33 +185,60 @@ function renderSummary() {
   app.innerHTML = `
     <p class="progress">Parte 4 di 4</p>
     <section class="summary-hero">
-      <p class="eyebrow">Riepilogo</p>
-      <h1>Come faccio a scegliere?</h1>
-      <p class="intro-zh">什么时候用名词、形容词和动词？</p>
+      <p class="eyebrow">Riepilogo · 总结</p>
+      <h1>中文和意大利语，<br>不一定一个词对一个词</h1>
+      <p class="summary-lead">同一个中文词，在不同句子里，意大利语可能需要不同的词性。</p>
     </section>
-    <section class="summary-grid">
-      <article class="lesson-card">
-        <h2>① NOME — 名词</h2><p class="zh">表示人、事物、事情、概念。</p>
-        <p class="formula">il / lo / la / un / una + NOME</p>
-        <ul class="examples"><li>la <strong>cultura</strong> italiana</li><li>una <strong>decisione</strong> importante</li><li>il <strong>pagamento</strong> online</li><li>l'<strong>insegnamento</strong> dell'italiano</li></ul>
+    <section class="comparison-grid" aria-label="三组对比">
+      <article class="comparison-card">
+        <h2>① “使用”</h2>
+        <div class="comparison-row">
+          <p class="chinese-phrase">手机的使用</p>
+          <p class="italian-phrase">l'<strong>uso</strong> del cellulare</p>
+          <p class="word-type">NOME <span>名词</span></p>
+        </div>
+        <div class="comparison-row">
+          <p class="chinese-phrase">使用手机</p>
+          <p class="italian-phrase"><strong>usare</strong> il cellulare</p>
+          <p class="word-type verb">VERBO <span>动词</span></p>
+        </div>
       </article>
-      <article class="lesson-card">
-        <h2>② AGGETTIVO — 形容词</h2><p class="zh">用来描述一个名词。</p>
-        <p class="formula">NOME + AGGETTIVO</p>
-        <ul class="examples"><li>patrimonio <strong>culturale</strong></li><li>momento <strong>storico</strong></li><li>problema <strong>ambientale</strong></li><li>situazione <strong>economica</strong></li></ul>
-        <p><strong>L'aggettivo concorda con il nome.</strong><br><span class="zh">形容词要和名词配合：</span> un momento <strong>storico</strong> · una giornata <strong>storica</strong></p>
+      <article class="comparison-card">
+        <h2>② “经济”</h2>
+        <div class="comparison-row">
+          <p class="chinese-phrase">意大利经济</p>
+          <p class="italian-phrase">l'<strong>economia</strong> italiana</p>
+          <p class="word-type">NOME <span>名词</span></p>
+        </div>
+        <div class="comparison-row">
+          <p class="chinese-phrase">经济问题</p>
+          <p class="italian-phrase">un problema <strong>economico</strong></p>
+          <p class="word-type adjective">AGGETTIVO <span>形容词</span></p>
+        </div>
       </article>
-      <article class="lesson-card">
-        <h2>③ VERBO — 动词</h2><p class="zh">表示动作：做什么。</p>
-        <ul class="examples"><li>devo <strong>decidere</strong></li><li>posso <strong>pagare</strong></li><li>voglio <strong>informare</strong></li><li>mi piace <strong>insegnare</strong></li></ul>
+      <article class="comparison-card">
+        <h2>③ “决定”</h2>
+        <div class="comparison-row">
+          <p class="chinese-phrase">一个重要的决定</p>
+          <p class="italian-phrase">una <strong>decisione</strong> importante</p>
+          <p class="word-type">NOME <span>名词</span></p>
+        </div>
+        <div class="comparison-row">
+          <p class="chinese-phrase">决定做什么</p>
+          <p class="italian-phrase"><strong>decidere</strong> cosa fare</p>
+          <p class="word-type verb">VERBO <span>动词</span></p>
+        </div>
       </article>
     </section>
     <section class="decision-card">
-      <h2>Prima di scegliere, chiediti:</h2>
-      <div class="decision-item"><p>① 这里说的是一个“人 / 东西 / 事情 / 概念”吗？</p><p class="answer-type">→ NOME</p></div>
-      <div class="decision-item"><p>② 这个词是在描述另一个名词吗？</p><p class="answer-type">→ AGGETTIVO</p></div>
-      <div class="decision-item"><p>③ 这里表示“做什么 / 一个动作”吗？</p><p class="answer-type">→ VERBO</p></div>
-      <p class="final-note">先判断句子需要什么词性，再选择单词。不要只看后缀。</p>
+      <h2>翻译的时候，先想一想：</h2>
+      <div class="decision-item"><p>表示一个东西、事情或概念？</p><p class="answer-type">NOME <span>名词</span></p></div>
+      <div class="decision-item"><p>在描述另一个名词？</p><p class="answer-type">AGGETTIVO <span>形容词</span></p></div>
+      <div class="decision-item"><p>表示“做什么”？</p><p class="answer-type">VERBO <span>动词</span></p></div>
+    </section>
+    <section class="question-shift">
+      <div class="ask-less"><p class="question-label">不要先问：</p><p>“这个中文词用意大利语怎么说？”</p></div>
+      <div class="ask-first"><p class="question-label">先问：</p><p>“这个词在意大利语句子里要做什么？”</p></div>
     </section>
     <div class="action-row" style="margin-top:18px"><button class="primary" id="understood" type="button">Ho capito ✓</button></div>`;
   document.querySelector("#understood").addEventListener("click", renderCompletion);

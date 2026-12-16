@@ -96,20 +96,37 @@ h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp
 @keyframes nudge { 50% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .missing { animation: none; } }
 
-.summary-grid { display: grid; gap: 16px; margin: 22px 0; }
-.lesson-card { padding: 22px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); }
-.lesson-card h2 { margin: 0 0 3px; font-size: 1.25rem; }
-.lesson-card .zh { margin: 0 0 14px; color: var(--muted); }
-.formula { display: inline-block; margin: 2px 0 14px; padding: 7px 11px; border-radius: 10px; background: var(--green-soft); color: var(--green); font-weight: 850; }
-.examples { margin: 0; padding-left: 1.25em; }
-.examples strong { color: var(--green); }
+.summary-hero h1 { font-size: clamp(1.9rem, 7.5vw, 3rem); }
+.summary-lead { margin: 16px 0 0; color: var(--muted); font-size: 1.05rem; font-weight: 680; }
+.comparison-grid { display: grid; gap: 16px; margin: 22px 0; }
+.comparison-card { overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); box-shadow: 0 5px 18px rgba(60, 53, 42, .045); }
+.comparison-card h2 { margin: 0; padding: 16px 20px; border-bottom: 1px solid var(--line); background: #f7f1e7; font-size: 1.2rem; }
+.comparison-row { position: relative; padding: 18px 20px; }
+.comparison-row + .comparison-row { border-top: 1px dashed #ded4c5; }
+.comparison-row p { margin: 0; }
+.chinese-phrase { color: var(--muted); font-size: .98rem; font-weight: 700; }
+.italian-phrase { margin-top: 3px !important; font-family: Georgia, "Times New Roman", serif; font-size: 1.28rem; line-height: 1.45; }
+.italian-phrase strong { color: var(--green); font-size: 1.13em; text-decoration: underline; text-decoration-color: rgba(239, 182, 79, .72); text-decoration-thickness: .22em; text-underline-offset: -.08em; text-decoration-skip-ink: none; }
+.word-type { display: inline-flex; gap: 5px; margin-top: 10px !important; padding: 5px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-size: .8rem; font-weight: 900; letter-spacing: .04em; }
+.word-type span { letter-spacing: 0; }
+.word-type.verb { background: #fff2dd; color: #8d5b09; }
+.word-type.adjective { background: #f0edff; color: #5d4ca0; }
 .decision-card { padding: 24px; border-radius: 24px; background: var(--green); color: white; box-shadow: 0 12px 28px rgba(47, 118, 82, .2); }
-.decision-card h2 { margin: 0 0 18px; font-family: Georgia, serif; font-size: 1.55rem; }
+.decision-card h2 { margin: 0 0 18px; font-size: 1.4rem; }
 .decision-item { padding: 14px 0; border-top: 1px solid rgba(255,255,255,.22); }
 .decision-item:first-of-type { border-top: 0; padding-top: 0; }
 .decision-item p { margin: 0; }
-.answer-type { margin-top: 5px !important; color: #ffdfa3; font-weight: 900; }
-.final-note { margin: 18px 0 0; padding: 16px; border-radius: 15px; background: rgba(255,255,255,.12); font-weight: 760; }
+.answer-type { margin-top: 4px !important; color: #ffdfa3; font-size: 1.05rem; font-weight: 900; letter-spacing: .03em; }
+.answer-type span { letter-spacing: 0; }
+.question-shift { margin-top: 16px; overflow: hidden; border: 2px solid var(--gold); border-radius: 24px; background: white; box-shadow: 0 12px 28px rgba(92, 67, 25, .12); }
+.question-shift > div { padding: 20px; }
+.question-shift p { margin: 0; }
+.question-label { margin-bottom: 5px !important; font-weight: 900; }
+.ask-less { color: var(--muted); }
+.ask-less p:last-child { text-decoration: line-through; text-decoration-color: rgba(179, 74, 66, .55); }
+.ask-first { border-top: 1px solid #efd6a8; background: #fff7e7; color: var(--ink); }
+.ask-first .question-label { color: var(--green); }
+.ask-first p:last-child { font-size: 1.18rem; line-height: 1.55; font-weight: 880; }
 .completion { min-height: min(72vh, 590px); display: grid; place-content: center; text-align: center; }
 .celebration { margin: 0 0 12px; font-size: 3rem; }
 .completion h1 { font-size: clamp(2.35rem, 10vw, 4rem); }
@@ -123,7 +140,10 @@ h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp
   .app { width: min(100% - 20px, 720px); }
   .site-header { padding: 14px 10px; }
   .hero, .summary-hero, .completion { padding: 21px 17px; border-radius: 22px; }
-  .question, .lesson-card { padding: 16px 13px; border-radius: 18px; }
+  .question { padding: 16px 13px; border-radius: 18px; }
+  .comparison-card h2 { padding: 14px 15px; }
+  .comparison-row { padding: 16px 15px; }
+  .decision-card, .question-shift > div { padding: 18px 16px; }
   .option { padding: 13px 11px; gap: 9px; }
   .prompt { font-size: 1.03rem; }
 }
